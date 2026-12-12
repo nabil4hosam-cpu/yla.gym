@@ -125,3 +125,4 @@ function ring(i){if($('#rg'))return;const d=document.createElement('div');d.id='
 setInterval(()=>{const a=S.al;if(!a||!a.on)return;const n=new Date(),i=today(),d=plan()[i];if(!d)return;const hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),k=n.toDateString();if(hm==((a.t&&a.t[i])||'18:00')&&a.f!=k){a.f=k;save();ring(i)}},10000);
 render();
 </script></body></html>
+<script src="nemo.js"></script>
