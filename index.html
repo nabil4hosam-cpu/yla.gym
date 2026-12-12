@@ -78,23 +78,10 @@ function ex(){const e=EX[V.a],P=PS[e.p];return `<button class="chip" onclick="go
 <div class="card"><span class="mu">✅ ${t('tip')}</span><div>${b(P.tip)}</div></div><div class="card"><span class="mu">⚠️ ${t('err')}</span><div>${b(P.er)}</div></div>`}
 function pd(e){drag=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)}function pm(e){if(drag!=null){yaw+=(e.clientX-drag)*.012;drag=e.clientX}}
 function anim(e){const t0=performance.now(),f=ts=>{const g=$('#fig');if(!g)return;g.innerHTML=fig(e,(1-Math.cos((ts-t0)/1000*2*Math.PI/3.4))/2);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-function fig(e,ph){const P=PS[e.p],v=P.a.map((a,i)=>a+(P.b[i]-a)*ph),R=Math.PI/180,ad=(p,a,l)=>[p[0]+Math.sin(a*R)*l,p[1]+Math.cos(a*R)*l];
- const hp=[0,0],sh=ad(hp,v[0],70),el=ad(sh,v[1],34),hd=ad(el,v[2],32),kn=ad(hp,v[3],45),an=ad(kn,v[4],45),hh=ad(sh,v[0],17);
- const ox=P.g?-an[0]:0,oy=P.g?140-an[1]:0,J=(p,z)=>[p[0]+ox,p[1]+oy,z],hl={chest:'t',back:'t',abs:'t',legs:'l',arms:'a',shoulders:'a'}[e.m],L=[];
- const sg=(a,c,tag,w,col,f)=>L.push({a,c,w,f,col:col||(tag==hl?TH().g:'#6b6b78')});
- if(P.g)sg([-120,146,0],[120,146,0],'-',3,'#26262e',1);
- if(P.bn){const s2=ad(sh,v[0],26);sg([hp[0]+ox,hp[1]+oy+16,0],[s2[0]+ox,s2[1]+oy+16,0],'-',22,'#23232b',1)}
- sg(J(hp,0),J(sh,0),'t',15);sg(J(sh,-16),J(sh,16),'t',9);sg(J(hp,-9),J(hp,9),'l',9);sg(J(hh,0),J(hh,.1),'-',22,'#d9d9e0');
- [-16,16].forEach(z=>{sg(J(sh,z),J(el,z),'a',8);sg(J(el,z),J(hd,z),'a',7);const q=z*.6;sg(J(hp,q),J(kn,q),'l',10);sg(J(kn,q),J(an,q),'l',9);
-  if(P.eq.includes('db'))sg(J(hd,z-9),J(hd,z+9),'-',11,'#e5e5ea');
-  if(P.eq.includes('cab'))sg(J(hd,z),[sh[0]+P.ca[0]+ox,sh[1]+P.ca[1]+oy,0],'-',1.6,TH().p)});
- if(P.eq.includes('bar')){sg(J(hd,-40),J(hd,40),'-',4,'#e5e5ea');sg(J(hd,-40),J(hd,-31),'-',26,'#3b3b46');sg(J(hd,40),J(hd,31),'-',26,'#3b3b46')}
- if(P.eq.includes('foot'))sg(J(an,-34),J(an,34),'-',20,'#3b3b46');
- const c=Math.cos(yaw),s=Math.sin(yaw),pr=p=>{const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,k=500/(500-z);return [180+x*k*1.25,(P.g?96:150)+p[1]*k*1.25,z,k]};
- return L.map(o=>{const a=pr(o.a),d=pr(o.c);return {a,d,w:o.w*(a[3]+d[3])/2*1.25*.8,z:o.f?-1e9:(a[2]+d[2])/2,col:o.col}}).sort((p,q)=>p.z-q.z).map(o=>`<line x1="${o.a[0].toFixed(1)}" y1="${o.a[1].toFixed(1)}" x2="${o.d[0].toFixed(1)}" y2="${o.d[1].toFixed(1)}" stroke="${o.col}" stroke-width="${o.w.toFixed(1)}" stroke-linecap="round"/>`).join('')}
+
 function cust(){const i=V.cdy??0,l=S.cust[i]||[];return `<h2>${t('custom')}</h2><div class="chips">${DAYS[S.lang].map((n,j)=>`<button class="chip ${j==i?'on':''} ${S.cd[j]?'tr':''}" onclick="V.cdy=${j};render()">${n}</button>`).join('')}</div>
 <label class="card row"><span>${t('trainday')}</span><input type="checkbox" style="width:24px" ${S.cd[i]?'checked':''} onchange="S.cd[${i}]=S.cd[${i}]?0:1;save();render()"></label>`+(S.cd[i]?(l.map((x,k)=>`<div class="card"><div class="row"><b>${b(EX[x.id].n)}</b><span><button class="chip" onclick="cmv(${i},${k},-1)">↑</button> <button class="chip" onclick="cmv(${i},${k},1)">↓</button> <button class="chip" onclick="cdel(${i},${k})">✕</button></span></div><div class="f" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><div><label>${t('sets')}</label><input value="${x.s}" onchange="ced(${i},${k},'s',this.value)"></div><div><label>Reps</label><input value="${x.r}" onchange="ced(${i},${k},'r',this.value)"></div><div><label>${t('rest')} (${t('sec')})</label><input value="${x.rt}" onchange="ced(${i},${k},'rt',this.value)"></div></div></div>`).join('')||`<p class="mu">${t('noex')}</p>`)+`<div class="card"><div class="row2"><select id="cm" onchange="cq()"><option value="">${t('all')}</option>${Object.keys(MU).map(m=>`<option value="${m}">${b(MU[m])}</option>`).join('')}</select><input id="cs" placeholder="${t('search')}" oninput="cq()"></div><div id="res"></div></div><button class="btn" onclick="S.plan={t:'c'};save();toast(t('saved'));go('home')">${t('usePlan')}</button>`:'')}
-function cq(){const r=$('#res');if(!r)return;const m=$('#cm').value,q=$('#cs').value.toLowerCase();r.innerHTML=Object.values(EX).filter(e=>(!m||e.m==m)&&(e.n.toLowerCase().includes(q))).slice(0,8).map(e=>`<div class="row" style="padding:8px 0"><span>${b(e.n)} <span class="mu">${b(MU[e.m])}</span></span><button class="chip" onclick="cadd('${e.id}')">+</button></div>`).join('')}
+function cq(){const r=$('#res');if(!r)return;const m=$('#cm').value,q=$('#cs').value.toLowerCase();r.innerHTML=Object.values(EX).filter(e=>(!m||e.m==m)&&(e.n.toLowerCase().includes(q))).slice(0,14).map(e=>`<div class="row" style="padding:8px 0"><span>${b(e.n)} <span class="mu">${b(MU[e.m])}</span></span><button class="chip" onclick="cadd('${e.id}')">+</button></div>`).join('')}
 function cadd(id){const i=V.cdy??0;(S.cust[i]=S.cust[i]||[]).push({id,s:3,r:'10',rt:60});save();render()}
 function ced(i,k,f,v){S.cust[i][k][f]=v;save()}function cdel(i,k){S.cust[i].splice(k,1);save();render()}
 function cmv(i,k,d){const a=S.cust[i],j=k+d;if(j<0||j>=a.length)return;[a[k],a[j]]=[a[j],a[k]];save();render()}
@@ -123,5 +110,48 @@ document.addEventListener('pointerdown',()=>{if(S.al&&S.al.on)ac()});
 function beep(){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.3,AC.currentTime);o.start();o.stop(AC.currentTime+.25)}
 function ring(i){if($('#rg'))return;const d=document.createElement('div');d.id='rg';d.style.cssText='position:fixed;inset:0;background:#000d;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center';d.innerHTML=`<div style="font-size:60px">⏰</div><h1>${t('alring')}</h1><div class="g">${dl(plan()[i])}</div><button class="btn" id="rgs">▶ ${t('start')}</button><button class="btn s" id="rgx">${t('dismiss')}</button>`;document.body.appendChild(d);const iv=setInterval(()=>{beep();navigator.vibrate&&navigator.vibrate(300)},700),cl=()=>{clearInterval(iv);d.remove()};$('#rgs').onclick=()=>{cl();go('day',i)};$('#rgx').onclick=cl;try{if(window.Notification&&Notification.permission=='granted')new Notification('Yla.gym',{body:dl(plan()[i])})}catch(e){}}
 setInterval(()=>{const a=S.al;if(!a||!a.on)return;const n=new Date(),i=today(),d=plan()[i];if(!d)return;const hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),k=n.toDateString();if(hm==((a.t&&a.t[i])||'18:00')&&a.f!=k){a.f=k;save();ring(i)}},10000);
+MU.shoulders='الكتف الجانبي|Side delts';MU.shf='الكتف الأمامي|Front delts';MU.shr='الكتف الخلفي|Rear delts';
+[['dbp','ضغط دامبل بنش|Dumbbell Bench Press','chest',2,'bp',['db']],['ibp','ضغط بار مائل|Incline Barbell Press','chest',2,'idp',['bar']],['dcp','ضغط بنش سفلي|Decline Bench Press','chest',2,'bp',['bar']],['dfl','تفتيح دامبل|Dumbbell Fly','chest',1,'dfl',['db']],['pec','بيك ديك|Pec Deck','chest',1,'dfl',['db']],['pu','ضغط أرضي|Push-up','chest',1,'pu',[]],['dip','متوازي صدر|Chest Dips','chest',2,'pu',[]],
+['clr','رفرفة جانبية كابل|Cable Lateral Raise','shoulders',1,'lr',['db']],['ups','سحب للذقن|Upright Row','shoulders',2,'bor',['bar']],['ohp','ضغط بار فوق الرأس|Barbell Overhead Press','shf',2,'sp',['bar']],['arn','أرنولد برس|Arnold Press','shf',2,'sp',['db']],['fr','رفرفة أمامية|Front Raise','shf',1,'fr',['db']],['frb','رفرفة أمامية بار|Barbell Front Raise','shf',1,'fr',['bar']],
+['rdf','رفرفة خلفية دامبل|Rear Delt Fly','shr',1,'rdf',['db']],['rdm','ريفرس بيك ديك|Reverse Pec Deck','shr',1,'rdf',['db']],['fcp','فيس بول|Face Pull','shr',1,'scr',['cab']],
+['pul','عقلة|Pull-up','back',3,'pul',['hb']],['bor','تجديف بار|Barbell Row','back',2,'bor',['bar']],['dbr','تجديف دامبل|Dumbbell Row','back',2,'bor',['db']],['tbr','تي بار رو|T-Bar Row','back',2,'bor',['bar']],['cgp','سحب أمامي ضيق|Close-grip Pulldown','back',1,'lpd'],['sap','سحب مستقيم الذراع|Straight-arm Pulldown','back',1,'lpd'],['hyp','ظهر سفلي|Back Extension','back',1,'dl',[]],['shg','شراغز ترابيس|Shrugs','back',1,'dl',['db']],
+['lex','فرد الأرجل|Leg Extension','legs',1,'lex',[]],['rdl','رومانيان ديدلفت|Romanian Deadlift','legs',2,'dl',['bar']],['lng','لانجز|Lunges','legs',2,'sq',['db']],['hip','هيب ثرست|Hip Thrust','legs',2,'sq',['bar']],['hsq','هاك سكوات|Hack Squat','legs',2,'lp'],
+['pcl','بريتشر كيرل|Preacher Curl','arms',1,'bc',['bar']],['ccl','كيرل تركيز|Concentration Curl','arms',1,'bc'],['sk','سكول كراشر|Skull Crusher','arms',2,'sk',['bar']],['ohe','تراي أوفرهيد|Overhead Triceps Extension','arms',1,'sk',['db']],['cp','تراي حبل|Rope Pushdown','arms',1,'tp'],['bdp','تراي ديبس|Bench Dips','arms',1,'pu',[]],
+['plk','بلانك|Plank','abs',1,'pu',[]],['lgr','رفع الأرجل|Leg Raise','abs',2,'lp',[]]].forEach(x=>EX[x[0]]={id:x[0],n:x[1],m:x[2],lv:x[3],p:x[4],eq:x[5]});
+Object.assign(EX.fly,{p:'dfl',eq:['db']});Object.assign(EX.sp,{m:'shf'});Object.assign(EX.lr,{p:'lr',eq:['db']});Object.assign(EX.lc,{p:'lcu',eq:[]});Object.assign(EX.cru,{eq:[]});
+Object.assign(TP,{push:['bp','idp','fly','ohp','lr','tp','sk'],pull:['pul','bor','lpd','scr','rdf','bc','ham'],legs:['sq','lp','rdl','lex','lc','calf'],upper:['bp','bor','sp','lpd','lr','bc','tp'],lower:['sq','rdl','lp','lex','lc','calf','cru'],chest:['bp','idp','dcp','dfl','pec','pu'],back:['pul','bor','lpd','scr','dbr','sap','hyp'],shoulders:['ohp','sp','lr','fr','rdf','fcp'],arms:['bc','ham','pcl','tp','sk','cp'],cb:['bp','idp','pul','bor','lpd','scr'],sa:['sp','lr','rdf','bc','tp','sk'],full:['sq','bp','bor','sp','bc','tp','cru']});
+Object.assign(PS.lpd,{bn:1,st:1});Object.assign(PS.scr,{bn:1,st:1});Object.assign(PS.sp,{bn:1,st:1});Object.assign(PS.lp,{bn:1,st:1});
+const NP=(a,b,o,t,r)=>Object.assign({a,b,tip:t,er:r},o);
+PS.dfl=NP([270,180,180,70,5],[270,75,80,70,5],{eq:['db'],bn:1,fz:1},'افتح الذراعين بقوس واسع مع ثني خفيف بالمرفق|Open arms in a wide arc with a slight elbow bend','النزول بالوزن أسفل مستوى الصدر|Dropping the weights too low');
+PS.lr=NP([180,5,5,0,0],[180,85,80,0,0],{eq:['db'],g:1,fz:1},'ارفع الذراعين للجانب حتى مستوى الكتف|Raise arms to the sides up to shoulder height','التأرجح بالجسم|Swinging the body');
+PS.fr=NP([180,0,0,0,0],[180,90,90,0,0],{eq:['db'],g:1},'ارفع للأمام حتى مستوى الكتف بدون تأرجح|Raise forward to shoulder height, no swinging','رفع الوزن فوق الكتف|Going above shoulder level');
+PS.rdf=NP([125,0,0,25,-10],[125,80,80,25,-10],{eq:['db'],g:1,fz:1},'انحنِ للأمام وافتح الذراعين لاستهداف الكتف الخلفي|Hinge forward and open arms to hit the rear delts','وزن ثقيل وتقوس الظهر|Going too heavy and rounding the back');
+PS.pu=NP([112,0,0,-68,-68],[98,-60,80,-82,-82],{eq:[],g:1,cx:-100},'جسم مستقيم وانزل بالصدر نحو الأرض|Keep a straight line and lower your chest','ترك الحوض ينزل|Letting the hips sag');
+PS.pul=NP([180,180,180,10,-40],[180,25,170,25,-40],{eq:['hb'],gh:1},'اسحب حتى يعلو الذقن البار بدون تأرجح|Pull until the chin clears the bar, no kipping','التأرجح بالأرجل|Swinging with the legs');
+PS.bor=NP([125,0,0,25,-10],[125,-65,15,25,-10],{eq:['bar'],g:1},'ظهر مستقيم واسحب نحو البطن|Flat back, pull toward your belly','رفع الجذع مع كل تكرار|Standing up on every rep');
+PS.lex=NP([190,60,100,90,0],[190,60,100,90,85],{eq:[],bn:1,st:1},'افرد الركبة بالكامل وانزل ببطء|Fully extend the knees, lower slowly','الاندفاع بالوزن|Throwing the weight up');
+PS.lcu=NP([92,100,100,-90,-90],[92,100,100,-90,-170],{eq:[],bn:1,fl:1},'اثنِ الركبتين وأبقِ الحوض على الجهاز|Curl heels to glutes, keep hips down','رفع الحوض عن الجهاز|Lifting the hips off the pad');
+PS.sk=NP([270,180,180,70,5],[270,180,250,70,5],{eq:['bar'],bn:1},'أنزل البار نحو الجبهة وثبّت الذراعين العلويتين|Lower the bar toward the forehead, upper arms still','فتح المرفقين للخارج|Flaring the elbows');
+function fig(e,ph){const P=PS[e.p],v=P.a.map((a,i)=>a+(P.b[i]-a)*ph),R=Math.PI/180,eq=e.eq||P.eq||[],G=TH().g;
+ const ad=(p,a,l)=>[p[0]+Math.sin(a*R)*l,p[1]+Math.cos(a*R)*l];
+ const hp=[0,0],sh=ad(hp,v[0],70),hh=ad(sh,v[0],19),kn=ad(hp,v[3],45),an=ad(kn,v[4],45),ft=[an[0]+13,an[1]+3];
+ const arm=s=>{if(P.fz){const d=a=>[0,Math.cos(a*R),s*Math.sin(a*R)],u=d(v[1]),f=d(v[2]),el=[sh[0],sh[1]+u[1]*34,s*16+u[2]*34];return [el,[el[0],el[1]+f[1]*32,el[2]+f[2]*32]]}const el=ad(sh,v[1],34),hd=ad(el,v[2],32);return [[el[0],el[1],s*16],[hd[0],hd[1],s*16]]};
+ const AL=arm(-1),AR=arm(1);let ox=0,oy=0;if(P.g){ox=-an[0];oy=140-an[1]}else if(P.gh){ox=-AR[1][0];oy=-70-AR[1][1]}
+ const J=(p,z)=>[p[0]+ox,p[1]+oy,z===undefined?p[2]:z],H={chest:['t'],back:['t'],abs:['t'],legs:['l'],arms:['u','f'],shoulders:['s','u'],shf:['s','u'],shr:['s','u']}[e.m]||[];
+ const L=[],sg=(a,c,tag,w,col,f)=>L.push({a,c,w,f,col:col||(H.includes(tag)?G:'#9b9bab')}),wt=18+16*Math.abs(Math.sin(yaw));
+ if(P.g)[-40,0,40].forEach(z=>sg([-130,146,z],[130,146,z],'-',z?1:2,'#2a2a35',1));
+ if(P.bn){const t=[Math.sin(v[0]*R),Math.cos(v[0]*R)],q=16*(P.fl?-1:1),n=[t[1]*q,-t[0]*q],s2=ad(sh,v[0],28);sg([ox+n[0],oy+n[1],0],[s2[0]+ox+n[0],s2[1]+oy+n[1],0],'-',26,'#30303c',1)}
+ if(P.st)sg([ox-14,oy+17,0],[ox+32,oy+17,0],'-',14,'#30303c',1);
+ sg(J(hp,-9),J(hp,9),'t',14);sg(J(hp,0),J(sh,0),'t',wt);sg(J(sh,0),J(hh,0),'-',8,'#b0b0be');sg(J(hh,0),J([hh[0]+.1,hh[1]],0),'-',21,'#c8c8d4');
+ [[-1,AL],[1,AR]].forEach(([s,A])=>{sg(J(sh,s*16),J([sh[0]+.1,sh[1]],s*16),'s',13);sg(J(sh,s*16),J(A[0]),'u',10);sg(J(A[0]),J(A[1]),'f',8.5);const q=s*9;sg(J(hp,q),J(kn,q),'l',13);sg(J(kn,q),J(an,q),'l',10.5);sg(J(an,q),J(ft,q),'l',8)});
+ const HL=J(AL[1]),HR=J(AR[1]),m0=(HL[0]+HR[0])/2,m1=(HL[1]+HR[1])/2;
+ if(eq.includes('bar')){sg([m0,m1,-42],[m0,m1,42],'-',4,'#e8e8ee');sg([m0,m1,-42],[m0,m1,-34],'-',28,'#3d3d4a');sg([m0,m1,42],[m0,m1,34],'-',28,'#3d3d4a')}
+ if(eq.includes('hb'))sg([m0,m1,-48],[m0,m1,48],'-',5,'#cfcfd8');
+ if(eq.includes('db'))[HL,HR].forEach(h=>{sg([h[0],h[1],h[2]-8],[h[0],h[1],h[2]+8],'-',10,'#e8e8ee');sg([h[0],h[1],h[2]-9],[h[0],h[1],h[2]-6],'-',19,'#3d3d4a');sg([h[0],h[1],h[2]+9],[h[0],h[1],h[2]+6],'-',19,'#3d3d4a')});
+ if(eq.includes('cab')){const c=[sh[0]+ox+P.ca[0],sh[1]+oy+P.ca[1],0];[HL,HR].forEach(h=>sg(h,c,'-',1.6,TH().p));sg(c,[c[0]+.1,c[1],0],'-',12,'#4a4a5a')}
+ if(eq.includes('foot'))sg(J(an,-34),J(an,34),'-',22,'#3d3d4a');
+ const c=Math.cos(yaw),s=Math.sin(yaw),cy=P.g?96:P.gh?105:150,pr=p=>{const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,k=500/(500-z);return [180+(P.cx||0)+x*k*1.25,cy+p[1]*k*1.25,z,k]};
+ return L.map(o=>{const a=pr(o.a),d=pr(o.c);return{a,d,o,z:o.f?-1e9:(a[2]+d[2])/2,w:o.w*(a[3]+d[3])*.625}}).sort((p,q)=>p.z-q.z).map(({a,d,o,w})=>{const t=`x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${d[0].toFixed(1)}" y2="${d[1].toFixed(1)}" stroke-linecap="round"`;if(o.f||w<4)return `<line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"/>`;return `<line ${t} stroke="#101016" stroke-width="${(w+3).toFixed(1)}"/><line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"${o.col==G?` style="filter:drop-shadow(0 0 5px ${G})"`:''}/><line ${t} stroke="#fff" stroke-opacity=".2" stroke-width="${(w*.35).toFixed(1)}"/>`}).join('')}
+
 render();
 </script></body></html>
