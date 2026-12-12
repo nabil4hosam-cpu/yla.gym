@@ -1,0 +1,37 @@
+// Yla.gym - إضافة التمارين الجديدة. تتحمل بعد كود الموقع الأساسي.
+(function(){
+// العضلات (بتفصيل أكتر)
+Object.assign(MU,{traps:'الترابس|Traps',fdelt:'الكتف الأمامي|Front Delts',sdelt:'الكتف الجانبي|Side Delts',rdelt:'الكتف الخلفي|Rear Delts',biceps:'البايسبس|Biceps',triceps:'الترايسبس|Triceps',forearms:'الساعد|Forearms',quads:'الفخذ الأمامي|Quads',hams:'الفخذ الخلفي|Hamstrings',glutes:'الأرداف|Glutes',calves:'السمانة|Calves'});
+['legs','arms','shoulders'].forEach(k=>delete MU[k]);
+// تمرين رفرفة أمامية (حركة 3D جديدة)
+PS.fr={a:[180,0,0,0,0],b:[180,95,95,0,0],eq:['db'],g:1,tip:'ارفع الدامبل للأمام حتى مستوى الكتف مع شد البطن|Raise the dumbbell forward to shoulder height with a braced core',er:'التأرجح بالجسم لرفع الوزن|Swinging the body to lift the weight'};
+// إعادة تصنيف التمارين القديمة
+Object.entries({sp:'fdelt',lr:'sdelt',bc:'biceps',ham:'biceps',tp:'triceps',sq:'quads',lp:'quads',lc:'hams',calf:'calves'}).forEach(([k,m])=>EX[k].m=m);
+// [id, عربي, English, مستوى, حركة 3D]
+const D={
+chest:[['ibp','بنش برس بار مائل','Incline Barbell Press',2,'idp'],['dbp','ضغط دمبل مسطح','Flat Dumbbell Press',1,'bp'],['dcp','ضغط دمبل منحدر','Decline Dumbbell Press',2,'bp'],['dcb','بنش برس بار منحدر','Decline Barbell Press',2,'bp'],['smi','ضغط سميث مائل','Incline Smith Press',2,'idp'],['mcp','ضغط ماكينة صدر','Machine Chest Press',1,'bp'],['idf','تفتيح دمبل مائل','Incline Dumbbell Fly',1,'idp'],['dfl','تفتيح دمبل مسطح','Flat Dumbbell Fly',1,'bp'],['pdk','بك ديك (فراشة)','Pec Deck Fly',1,'bp'],['clh','تفتيح كابل من تحت لفوق','Low-to-High Cable Fly',2,'bp'],['chl','تفتيح كابل من فوق لتحت','High-to-Low Cable Fly',2,'bp'],['cxo','تقاطع كابل','Cable Crossover',1,'bp'],['dip','متوازي للصدر','Chest Dips',2,'bp'],['squz','ضغط دمبل بالعصر','Dumbbell Squeeze Press',1,'bp'],['pu','بوش اب','Push-up',1,'bp'],['dpu','بوش اب منحدر','Decline Push-up',1,'bp'],['pov','بولأوفر دمبل','Dumbbell Pullover',2,'bp']],
+back:[['pup','عقلة قبضة واسعة','Wide-Grip Pull-up',3,'lpd'],['chn','عقلة قبضة عكسية','Chin-up',3,'lpd'],['npu','عقلة قبضة محايدة','Neutral-Grip Pull-up',3,'lpd'],['cgp','سحب أمامي قبضة ضيقة','Close-Grip Pulldown',1,'lpd'],['rgp','سحب أمامي قبضة عكسية','Reverse-Grip Pulldown',1,'lpd'],['sap','سحب بذراع مفرود','Straight-Arm Pulldown',2,'lpd'],['sgl','سحب أمامي ذراع واحد','Single-Arm Pulldown',1,'lpd'],['bor','تجديف بار منحني','Bent-Over Barbell Row',2,'dl'],['dbr','تجديف دمبل ذراع واحد','One-Arm Dumbbell Row',1,'scr'],['tbr','تجديف تي بار','T-Bar Row',2,'dl'],['mrw','تجديف ماكينة','Machine Row',1,'scr'],['csr','تجديف بصدر مسنود','Chest-Supported Row',1,'scr'],['wcr','تجديف كابل قبضة واسعة','Wide-Grip Cable Row',1,'scr'],['rpl','راك بول','Rack Pull',2,'dl'],['hyp','هايبر إكستنشن','Back Extension',1,'dl'],['gmn','جود مورنينج','Good Morning',2,'dl']],
+traps:[['shd','شراغ دمبل','Dumbbell Shrug',1,'bc'],['shb','شراغ بار','Barbell Shrug',1,'dl'],['shm','شراغ ماكينة','Machine Shrug',1,'bc'],['fwk','مشي المزارع','Farmers Walk',1,'dl']],
+fdelt:[['ohp','ضغط كتف بار واقف','Standing Overhead Press',2,'sp'],['msp','ضغط كتف ماكينة','Machine Shoulder Press',1,'sp'],['ssp','ضغط كتف سميث','Smith Shoulder Press',2,'sp'],['arn','ضغط أرنولد','Arnold Press',2,'sp'],['frd','رفرفة أمامية دمبل','Dumbbell Front Raise',1,'fr'],['frp','رفرفة أمامية بالقرص','Plate Front Raise',1,'fr'],['frc','رفرفة أمامية كابل','Cable Front Raise',1,'fr'],['lmp','ضغط لاندماين','Landmine Press',2,'sp']],
+sdelt:[['lrc','رفرفة جانبية كابل','Cable Lateral Raise',1,'sp'],['lrm','رفرفة جانبية ماكينة','Machine Lateral Raise',1,'sp'],['lrl','رفرفة جانبية بميل','Leaning Lateral Raise',1,'sp'],['upr','سحب بار للذقن','Upright Row',2,'bc']],
+rdelt:[['rdr','رفرفة خلفية دمبل بانحناء','Bent-Over Rear Delt Raise',1,'dl'],['rpd','رفرفة خلفية ماكينة','Reverse Pec Deck',1,'scr'],['fcp','فيس بول','Face Pull',1,'scr'],['rdc','تفتيح خلفي كابل','Cable Rear Delt Fly',1,'scr'],['rdi','رفرفة خلفية على بنش مائل','Incline Bench Rear Raise',1,'scr'],['rdw','تجديف قبضة واسعة للكتف الخلفي','Wide-Grip Rear Delt Row',2,'scr'],['bpa','شد باند للخلف','Band Pull-Apart',1,'scr']],
+biceps:[['bbc','بايسبس بار','Barbell Curl',1,'bc'],['ezc','بايسبس بار EZ','EZ-Bar Curl',1,'bc'],['alt','بايسبس دمبل بالتبادل','Alternating Dumbbell Curl',1,'bc'],['prc','بريتشر','Preacher Curl',1,'bc'],['inc','بايسبس بنش مائل','Incline Dumbbell Curl',1,'bc'],['con','كونسنتريشن','Concentration Curl',1,'bc'],['ccl','بايسبس كابل','Cable Curl',1,'bc']],
+triceps:[['trp','ترايسبس كابل بار','Straight-Bar Pushdown',1,'tp'],['scc','سكل كراشر','Skull Crusher',2,'tp'],['ohd','ترايسبس خلف الرأس دمبل','Overhead Dumbbell Extension',1,'tp'],['ohc','ترايسبس خلف الرأس كابل','Overhead Cable Extension',1,'tp'],['cgb','ضغط ضيق','Close-Grip Bench Press',2,'bp'],['tdp','متوازي للترايسبس','Triceps Dips',2,'tp'],['kbk','كيك باك','Triceps Kickback',1,'tp'],['dpd','بوش اب دايموند','Diamond Push-up',1,'bp']],
+forearms:[['wcu','رست كيرل','Wrist Curl',1,'bc'],['rwc','ريفرس رست كيرل','Reverse Wrist Curl',1,'bc'],['rcr','ريفرس كيرل','Reverse Curl',1,'bc'],['fhd','مسكة المزارع','Farmers Hold',1,'dl']],
+quads:[['fsq','فرونت سكوات','Front Squat',3,'sq'],['hsq','هاك سكوات','Hack Squat',2,'sq'],['lex','ليج إكستنشن','Leg Extension',1,'lp'],['bsq','بلغاري سبليت سكوات','Bulgarian Split Squat',2,'sq'],['lng','لانجز','Lunges',2,'sq'],['gsq','جوبلت سكوات','Goblet Squat',1,'sq'],['stp','ستيب أب','Step-up',1,'sq']],
+hams:[['rdl','رومانيان ديدلفت','Romanian Deadlift',2,'dl'],['slc','ليج كيرل جالس','Seated Leg Curl',1,'lp'],['sld','ستيف ليج ديدلفت','Stiff-Leg Deadlift',2,'dl'],['nrd','نورديك كيرل','Nordic Curl',3,'lp'],['ghr','جلوت هام ريز','Glute-Ham Raise',2,'dl']],
+glutes:[['hth','هيب ثراست','Hip Thrust',2,'bp'],['gbr','جلوت بريدج','Glute Bridge',1,'bp'],['ckb','كابل كيك باك','Cable Kickback',1,'lp'],['sdl','سومو ديدلفت','Sumo Deadlift',3,'dl'],['abd','ماكينة تبعيد الفخذ','Hip Abduction Machine',1,'lp'],['wlk','لانجز ماشي','Walking Lunges',2,'sq']],
+calves:[['scf','سمانة جالس','Seated Calf Raise',1,'sq'],['lpc','سمانة على ليج برس','Leg Press Calf Raise',1,'lp'],['dnk','دونكي كالف ريز','Donkey Calf Raise',1,'sq']],
+abs:[['ccr','كرانش كابل','Cable Crunch',1,'bp'],['hlr','رفع الرجل معلق','Hanging Leg Raise',3,'bp'],['plk','بلانك','Plank',1,'bp'],['rst','روسيان تويست','Russian Twist',1,'bp'],['abw','عجلة البطن','Ab Wheel Rollout',3,'bp'],['bcr','بايسكل كرانش','Bicycle Crunch',1,'bp'],['sit','سيت أب','Sit-up',1,'bp']]
+};
+Object.entries(D).forEach(([m,l])=>l.forEach(x=>EX[x[0]]={id:x[0],n:x[1]+'|'+x[2],m,lv:x[3],p:x[4]}));
+// أيام تمرين أغنى
+Object.assign(TP,{chest:['bp','ibp','dbp','dcp','fly','pdk'],back:['pup','lpd','bor','scr','dbr','hyp'],shoulders:['ohp','arn','lr','frd','rdr','fcp'],arms:['bbc','prc','ham','scc','tp','ohd'],push:['bp','idp','ohp','lr','tp','ohd'],pull:['lpd','scr','dl','fcp','bc','ham'],legs:['sq','lp','rdl','lc','lex','calf'],upper:['bp','lpd','sp','scr','lr','bc','tp'],lower:['sq','rdl','lp','lc','calf','cru'],cb:['bp','idp','lpd','scr','dbr','fly'],sa:['sp','lr','rdr','bc','tp','ham']});
+// تلوين العضلة المستهدفة في المجسم + قايمة التمارين أطول
+window.HL={chest:'t',back:'t',traps:'t',abs:'t',fdelt:'a',sdelt:'a',rdelt:'a',biceps:'a',triceps:'a',forearms:'a',quads:'l',hams:'l',glutes:'l',calves:'l'};
+const P=(n,a,b)=>{try{window[n]=(0,eval)('('+window[n].toString().replace(a,b)+')')}catch(e){}};
+P('fig',"{chest:'t',back:'t',abs:'t',legs:'l',arms:'a',shoulders:'a'}[e.m]",'HL[e.m]');
+P('cq','.slice(0,8)','.slice(0,60)');
+P('cust','<div id="res"></div>','<div id="res" style="max-height:50vh;overflow:auto"></div>');
+render();
+})();
