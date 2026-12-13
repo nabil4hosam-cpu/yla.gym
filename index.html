@@ -154,4 +154,4 @@ function fig(e,ph){const P=PS[e.p],v=P.a.map((a,i)=>a+(P.b[i]-a)*ph),R=Math.PI/1
  return L.map(o=>{const a=pr(o.a),d=pr(o.c);return{a,d,o,z:o.f?-1e9:(a[2]+d[2])/2,w:o.w*(a[3]+d[3])*.625}}).sort((p,q)=>p.z-q.z).map(({a,d,o,w})=>{const t=`x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${d[0].toFixed(1)}" y2="${d[1].toFixed(1)}" stroke-linecap="round"`;if(o.f||w<4)return `<line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"/>`;return `<line ${t} stroke="#101016" stroke-width="${(w+3).toFixed(1)}"/><line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"${o.col==G?` style="filter:drop-shadow(0 0 5px ${G})"`:''}/><line ${t} stroke="#fff" stroke-opacity=".2" stroke-width="${(w*.35).toFixed(1)}"/>`}).join('')}
 
 render();
-</script><a href="schedule.html" style="position:fixed;top:12px;left:12px;z-index:9999;background:#8b3dff;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700">جدول nemo</a></body></html>
+</script></body></html>
