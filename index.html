@@ -165,5 +165,7 @@ Object.values(EX).forEach(e=>{if(rm[e.id]&&!(e.id in {}))e.m=(e.m in old||!MU[e.
 ['hip','pcl','sk','ohe','bdp','pec','rdm','ups','clr','fr','shg'].forEach(k=>{if(EX[k])EX[k].hid=1});
 delete MU.shf;delete MU.shr;
 window.addEventListener('yla-auth',ev=>{const u=ev.detail;if(u&&(!S.user.name||S.user.name==='Yla')){S.user.name=(u.name||'').split(' ')[0]||'Yla';save();render()}});
-render()}catch(e){console.error('yla-fix',e)}})();
+Object.assign(TN,{nm1:'ظهر / ترابيس / كتف خلفي|Back / Traps / Rear Delts',nm2:'بطن ولياقة|Abs & Fitness',nm3:'شيست / باي|Chest / Biceps',nm4:'تراي / ريست / كتف أمامي|Triceps / Forearms / Front Delts',nm5:'رجل / بطن|Legs / Abs',nm6:'تراي / باي / بطن|Triceps / Biceps / Abs'});
+Object.assign(TP,{nm1:['pul','bor','lpd','shg','rdf','fcp'],nm2:['cru','lgr','plk','pu','lng','hip'],nm3:['bp','idp','dfl','bc','ham','pcl'],nm4:['tp','sk','cp','ohp','fr','arn'],nm5:['sq','lp','rdl','lex','lc','calf','cru'],nm6:['tp','sk','bc','ham','cru','lgr']});
+PR.nemo={n:'جدول nemo|nemo Schedule',w:['nm6','nm1','nm2','nm3','nm4','nm5',0],s:4,r:'8-12',rt:90};render()}catch(e){console.error('yla-fix',e)}})();
 </script><script type="module" src="yla-auth.js"></script><script src="nemo.js?v=3"></script></body></html>
