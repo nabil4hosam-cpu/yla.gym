@@ -153,5 +153,7 @@ function fig(e,ph){const P=PS[e.p],v=P.a.map((a,i)=>a+(P.b[i]-a)*ph),R=Math.PI/1
  const c=Math.cos(yaw),s=Math.sin(yaw),cy=P.g?96:P.gh?105:150,pr=p=>{const x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,k=500/(500-z);return [180+(P.cx||0)+x*k*1.25,cy+p[1]*k*1.25,z,k]};
  return L.map(o=>{const a=pr(o.a),d=pr(o.c);return{a,d,o,z:o.f?-1e9:(a[2]+d[2])/2,w:o.w*(a[3]+d[3])*.625}}).sort((p,q)=>p.z-q.z).map(({a,d,o,w})=>{const t=`x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${d[0].toFixed(1)}" y2="${d[1].toFixed(1)}" stroke-linecap="round"`;if(o.f||w<4)return `<line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"/>`;return `<line ${t} stroke="#101016" stroke-width="${(w+3).toFixed(1)}"/><line ${t} stroke="${o.col}" stroke-width="${w.toFixed(1)}"${o.col==G?` style="filter:drop-shadow(0 0 5px ${G})"`:''}/><line ${t} stroke="#fff" stroke-opacity=".2" stroke-width="${(w*.35).toFixed(1)}"/>`}).join('')}
 
-render();
+render();Object.assign(TN,{nm1:'ظهر / ترابيس / كتف خلفي|Back / Traps / Rear Delts',nm2:'بطن ولياقة|Abs & Fitness',nm3:'شيست / باي|Chest / Biceps',nm4:'تراي / ريست / كتف أمامي|Triceps / Forearms / Front Delts',nm5:'رجل / بطن|Legs / Abs',nm6:'تراي / باي / بطن|Triceps / Biceps / Abs'});
+Object.assign(TP,{nm1:['pul','bor','lpd','shg','rdf','fcp'],nm2:['cru','lgr','plk','pu','lng','hip'],nm3:['bp','idp','dfl','bc','ham','pcl'],nm4:['tp','sk','cp','ohp','fr','arn'],nm5:['sq','lp','rdl','lex','lc','calf','cru'],nm6:['tp','sk','bc','ham','cru','lgr']});
+PR.nemo={n:'جدول nemo|nemo Schedule',w:['nm6','nm1','nm2','nm3','nm4','nm5',0],s:4,r:'8-12',rt:90};
 </script></body></html>
